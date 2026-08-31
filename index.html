@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aurelia Jewelry</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+section {
+    padding: 90px 7%;
+}
+
+.gold {
+    color: #d9a441;
+}
+
+/* ================= NAVIGATION ================= */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 65px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #050505;
+    border-bottom: 1px solid #8d6423;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    color: #d9a441;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #d9a441;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.35),
+        rgba(0,0,0,0.75)
+    ),
+    url("https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 78px;
+    line-height: 0.95;
+    color: #d9a441;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 35px;
+    border: 1px solid #d9a441;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d9a441;
+    color: black;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #d9a441;
+    font-size: 50px;
+    margin-bottom: 18px;
+}
+
+.section-text {
+    color: #cfcfcf;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* ================= ABOUT ================= */
+
+.about {
+    background: #080808;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.about-images img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 100px 100px 0 0;
+}
+
+.about-images img:nth-child(2) {
+    border-radius: 0 0 100px 100px;
+}
+
+/* ================= SERVICES ================= */
+
+.services {
+    background: #050505;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.service-image img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 150px 150px 0 0;
+}
+
+.service-list {
+    margin-top: 30px;
+}
+
+.service-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #76531e;
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+}
+
+.service-number {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d9a441;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #d9a441;
+}
+
+.service-item h3 {
+    margin-bottom: 8px;
+    font-family: Georgia, serif;
+}
+
+.service-item p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products-section {
+    background: #090909;
+}
+
+.products-intro {
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: #111;
+    border: 1px solid #3f3017;
+    transition: 0.4s;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: #d9a441;
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-number {
+    color: #d9a441;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.product-info h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.price {
+    color: #d9a441;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ================= MISSION ================= */
+
+.mission {
+    background: #050505;
+}
+
+.mission-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.mission-card {
+    padding: 35px;
+    border: 1px solid #76531e;
+    border-radius: 25px;
+}
+
+.mission-card h3 {
+    color: #d9a441;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.mission-card p {
+    color: #bbb;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* ================= ORDER FORM ================= */
+
+.order {
+    background: #0b0b0b;
+}
+
+.order-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.order-form {
+    background: #111;
+    padding: 40px;
+    border: 1px solid #76531e;
+    border-radius: 20px;
+    margin-top: 35px;
+}
+
+.order-form h3 {
+    font-family: Georgia, serif;
+    color: #d9a441;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+
+    background: #080808;
+    border: 1px solid #59431f;
+    color: white;
+
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d9a441;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.order-button {
+    width: 100%;
+    padding: 15px;
+
+    background: #d9a441;
+    color: black;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.order-button:hover {
+    background: #f0c76a;
+}
+
+#orderMessage {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+
+    border: 1px solid #d9a441;
+    color: #d9a441;
+    text-align: center;
+
+    border-radius: 10px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact {
+    background: #050505;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-box {
+    border: 1px solid #76531e;
+    padding: 35px;
+    border-radius: 20px;
+}
+
+.contact-box h3 {
+    font-family: Georgia, serif;
+    color: #d9a441;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.contact-item strong {
+    color: #d9a441;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: white;
+
+    border: 1px solid #76531e;
+    padding: 10px 18px;
+
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: #d9a441;
+    color: black;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #000;
+    border-top: 1px solid #76531e;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer .footer-logo {
+    color: #d9a441;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #888;
+    font-size: 12px;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+
+    nav {
+        height: auto;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 75vh;
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .about-container,
+    .services-container,
+    .mission-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 65px 5%;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .about-images {
+        grid-template-columns: 1fr;
+    }
+
+    .about-images img {
+        height: 300px;
+    }
+
+    .service-image img {
+        height: 400px;
+    }
+
+    .order-form {
+        padding: 25px 20px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav>
+
+    <div class="logo">
+        Aurelia
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#mission">Mission</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- ================= HOME ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Aurelia<br>
+            Jewelry
+        </h1>
+
+        <h2>
+            Timeless elegance, made to shine.
+        </h2>
+
+        <p>
+            Discover carefully selected jewelry pieces created
+            to celebrate your beauty, confidence, and special
+            moments. At Aurelia Jewelry, every piece is chosen
+            with elegance and individuality in mind.
+        </p>
+
+        <a href="#products" class="btn">
+            Explore Our Products
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <div class="about-container">
+
+        <div class="about-images">
+
+            <img
+                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=85"
+                alt="Aurelia bracelet"
+            >
+
+            <img
+                src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
+                alt="Aurelia jewelry"
+            >
+
+        </div>
+
+        <div>
+
+            <h2 class="section-title">
+                About Our Jewelry
+            </h2>
+
+            <p class="section-text">
+                Aurelia Jewelry is a jewelry brand created to bring
+                elegance and meaning into every piece. Our collection
+                includes rings, earrings, necklaces, bracelets, and
+                jewelry sets designed for everyday wear and special
+                occasions.
+            </p>
+
+            <br>
+
+            <p class="section-text">
+                We believe that jewelry is more than an accessory.
+                It is a way to express personality, celebrate
+                meaningful moments, and add confidence to every look.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section class="services" id="services">
+
+    <div class="services-container">
+
+        <div class="service-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+                alt="Aurelia Jewelry Services"
+            >
+
+        </div>
+
+        <div>
+
+            <h2 class="section-title">
+                Our Services
+            </h2>
+
+            <p class="section-text">
+                We offer services designed to keep your jewelry
+                beautiful, comfortable, and meaningful for years
+                to come.
+            </p>
+
+            <div class="service-list">
+
+                <div class="service-item">
+
+                    <div class="service-number">
+                        01
+                    </div>
+
+                    <div>
+                        <h3>
+                            Jewelry Customization
+                        </h3>
+
+                        <p>
+                            Create a personalized piece that matches
+                            your style and personality.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="service-item">
+
+                    <div class="service-number">
+                        02
+                    </div>
+
+                    <div>
+                        <h3>
+                            Jewelry Repair & Cleaning
+                        </h3>
+
+                        <p>
+                            We help restore the beauty of your
+                            favorite jewelry through cleaning,
+                            polishing, and minor repairs.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="service-item">
+
+                    <div class="service-number">
+                        03
+                    </div>
+
+                    <div>
+                        <h3>
+                            Jewelry Resizing
+                        </h3>
+
+                        <p>
+                            We can adjust selected rings,
+                            bracelets, and other pieces for
+                            a more comfortable fit.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="service-item">
+
+                    <div class="service-number">
+                        04
+                    </div>
+
+                    <div>
+                        <h3>
+                            Special Occasion Packages
+                        </h3>
+
+                        <p>
+                            Special jewelry selections for
+                            birthdays, celebrations, anniversaries,
+                            and other memorable occasions.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products-section" id="products">
+
+    <div class="products-intro">
+
+        <h2 class="section-title">
+            Our Products
+        </h2>
+
+        <p class="section-text">
+            Explore our collection of elegant jewelry pieces.
+            Every product includes a picture, description,
+            and price so you can easily choose your favorite.
+        </p>
+
+    </div>
+
+    <div class="products">
+
+        <!-- PRODUCT 1 -->
+
+        <div class="product-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85"
+                alt="Gold Ring"
+            >
+
+            <div class="product-info">
+
+                <div class="product-number">
+                    PRODUCT 01
+                </div>
+
+                <h3>
+                    Timeless Gold Ring
+                </h3>
+
+                <p>
+                    A simple and elegant ring perfect for
+                    everyday wear and special moments.
+                </p>
+
+                <div class="price">
+                    ₱350
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 2 -->
+
+        <div class="product-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=900&q=85"
+                alt="Pearl Earrings"
+            >
+
+            <div class="product-info">
+
+                <div class="product-number">
+                    PRODUCT 02
+                </div>
+
+                <h3>
+                    Classic Pearl Earrings
+                </h3>
+
+                <p>
+                    Elegant pearl-inspired earrings suitable
+                    for casual and formal occasions.
+                </p>
+
+                <div class="price">
+                    ₱399
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 3 -->
+
+        <div class="product-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"
+                alt="Gold Necklace"
+            >
+
+            <div class="product-info">
+
+                <div class="product-number">
+                    PRODUCT 03
+                </div>
+
+                <h3>
+                    Golden Elegance Necklace
+                </h3>
+
+                <p>
+                    A delicate necklace that adds a graceful
+                    and sophisticated touch to your style.
+                </p>
+
+                <div class="price">
+                    ₱499
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 4 -->
+
+        <div class="product-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85"
+                alt="Gold Bracelet"
+            >
+
+            <div class="product-info">
+
+                <div class="product-number">
+                    PRODUCT 04
+                </div>
+
+                <h3>
+                    Aurelia Gold Bracelet
+                </h3>
+
+                <p>
+                    A sophisticated bracelet designed to add
+                    a subtle sparkle to your overall look.
+                </p>
+
+                <div class="price">
+                    ₱450
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 5 -->
+
+        <div class="product-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85"
+                alt="Jewelry Set"
+            >
+
+            <div class="product-info">
+
+                <div class="product-number">
+                    PRODUCT 05
+                </div>
+
+                <h3>
+                    Aurelia Jewelry Set
+                </h3>
+
+                <p>
+                    A beautiful matching collection perfect
+                    for gifts and special occasions.
+                </p>
+
+                <div class="price">
+                    ₱899
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 6 -->
+
+        <div class="product-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"
+                alt="Royal Pearl Set"
+            >
+
+            <div class="product-info">
+
+                <div class="product-number">
+                    PRODUCT 06
+                </div>
+
+                <h3>
+                    Royal Pearl Set
+                </h3>
+
+                <p>
+                    A refined jewelry set perfect for
+                    celebrations and memorable occasions.
+                </p>
+
+                <div class="price">
+                    ₱999
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= MISSION & VISION ================= -->
+
+<section class="mission" id="mission">
+
+    <h2 class="section-title">
+        Our Mission & Vision
+    </h2>
+
+    <div class="mission-container">
+
+        <div class="mission-card">
+
+            <h3>
+                Mission
+            </h3>
+
+            <p>
+                Our mission is to provide beautiful, elegant,
+                and accessible jewelry that allows customers
+                to express their individuality. We are committed
+                to offering quality pieces and a pleasant
+                shopping experience that makes every moment
+                special.
+            </p>
+
+        </div>
+
+        <div class="mission-card">
+
+            <h3>
+                Vision
+            </h3>
+
+            <p>
+                Our vision is to become a trusted jewelry brand
+                known for timeless designs, quality products,
+                and excellent customer service. We aspire to
+                inspire confidence and elegance through every
+                piece we offer.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ONLINE ORDER FORM ================= -->
+
+<section class="order" id="order">
+
+    <div class="order-container">
+
+        <h2 class="section-title">
+            Order Form
+        </h2>
+
+        <p class="section-text">
+            Ready to find your perfect piece? Fill out the
+            online order form below. Please make sure that
+            your information and selected product are correct.
+        </p>
+
+        <form
+            class="order-form"
+            onsubmit="submitOrder(event)"
+        >
+
+            <h3>
+                Place Your Order
+            </h3>
+
+            <div class="form-group">
+
+                <label for="fullname">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="phone">
+                    Contact Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="09XXXXXXXXX"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@email.com"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="address">
+                    Delivery Address
+                </label>
+
+                <textarea
+                    id="address"
+                    rows="4"
+                    placeholder="Enter your complete delivery address"
+                    required
+                ></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="product">
+                    Select Product
+                </label>
+
+                <select id="product" required>
+
+                    <option value="">
+                        -- Choose a product --
+                    </option>
+
+                    <option>
+                        Timeless Gold Ring - ₱350
+                    </option>
+
+                    <option>
+                        Classic Pearl Earrings - ₱399
+                    </option>
+
+                    <option>
+                        Golden Elegance Necklace - ₱499
+                    </option>
+
+                    <option>
+                        Aurelia Gold Bracelet - ₱450
+                    </option>
+
+                    <option>
+                        Aurelia Jewelry Set - ₱899
+                    </option>
+
+                    <option>
+                        Royal Pearl Set - ₱999
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="quantity">
+                    Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="payment">
+                    Preferred Payment Method
+                </label>
+
+                <select id="payment" required>
+
+                    <option value="">
+                        -- Select payment method --
+                    </option>
+
+                    <option>
+                        GCash
+                    </option>
+
+                    <option>
+                        Cash on Delivery
+                    </option>
+
+                    <option>
+                        Bank Transfer
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="notes">
+                    Additional Notes
+                </label>
+
+                <textarea
+                    id="notes"
+                    rows="3"
+                    placeholder="Optional message or request"
+                ></textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                class="order-button"
+            >
+                Place Order
+            </button>
+
+            <div id="orderMessage">
+                ✨ Thank you! Your order has been received.
+                We will contact you soon to confirm your order.
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">
+        Get in Touch
+    </h2>
+
+    <div class="contact-container">
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="contact-box">
+
+            <h3>
+                Contact Aurelia
+            </h3>
+
+            <div class="contact-item">
+                <strong>📍 Address:</strong><br>
+                Your Business Address
+            </div>
+
+            <div class="contact-item">
+                <strong>📞 Phone:</strong><br>
+                09923242533
+            </div>
+
+            <div class="contact-item">
+                <strong>✉️ Email:</strong><br>
+                aureliajewelry@email.com
+            </div>
+
+            <div class="contact-item">
+                <strong>🕐 Business Hours:</strong><br>
+                Monday – Saturday | 9:00 AM – 6:00 PM
+            </div>
+
+        </div>
+
+
+        <!-- SOCIAL MEDIA -->
+
+        <div class="contact-box">
+
+            <h3>
+                Follow Us
+            </h3>
+
+            <p class="section-text">
+                Stay updated with our latest jewelry collections,
+                promotions, and announcements through our social
+                media pages.
+            </p>
+
+            <div class="social-links">
+
+                <a
+                    href="#"
+                    target="_blank"
+                >
+                    📘 Facebook
+                </a>
+
+                <a
+                    href="#"
+                    target="_blank"
+                >
+                    📸 Instagram
+                </a>
+
+                <a
+                    href="#"
+                    target="_blank"
+                >
+                    🎵 TikTok
+                </a>
+
+                <a
+                    href="mailto:aureliajewelry@email.com"
+                >
+                    ✉️ Email
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        Aurelia Jewelry
+    </div>
+
+    <p>
+        Timeless Beauty, Made to Shine.
+    </p>
+
+    <p>
+        © 2026 Aurelia Jewelry. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function submitOrder(event) {
+
+    event.preventDefault();
+
+    document.getElementById("orderMessage").style.display = "block";
+
+    document.getElementById("orderMessage").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
